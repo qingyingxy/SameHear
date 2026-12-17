@@ -2,7 +2,7 @@
 
 2026 年 12 月 17 日 · Windows 11 x64 · 1.0.0-beta.6
 
-[直接打开](../artifacts/SameHear-v1.0.0-beta.6-win-x64/SameHear.exe) · [便携 ZIP](../artifacts/SameHear-v1.0.0-beta.6-win-x64.zip) · [当前用户 MSI](../artifacts/SameHear-v1.0.0-beta.6-win-x64.msi) · [含音频的测试包](../artifacts/SameHear-v1.0.0-beta.6-CallCheck-win-x64.zip)
+历史版本记录 · [下载当前版](https://github.com/qingyingxy/SameHear/releases) · [首次配置](首次通话分享.png) · [上一版](Beta5-更新与验证.md)
 
 第一次打开时，波形下方会显示一行检测结果。没有弹窗、声音或倒计时，无需关闭提示。检测不会下载或安装驱动、打开麦克风、开始分享或改动 Windows 默认设备。
 

@@ -2,7 +2,9 @@
 
 2026 年 12 月 17 日 · Windows 11 x64 · 1.0.0-beta.11
 
-[打开便携版](../artifacts/SameHear-v1.0.0-beta.11-win-x64/SameHear.exe) · [完整 ZIP](../artifacts/SameHear-v1.0.0-beta.11-win-x64.zip) · [安装包](../artifacts/SameHear-v1.0.0-beta.11-win-x64.msi) · [带试听素材的测试包](../artifacts/SameHear-v1.0.0-beta.11-CallCheck-win-x64.zip) · [上一版](Beta10-更新与验证.md)
+[安装包 MSI](https://github.com/qingyingxy/SameHear/releases/download/v1.0.0-beta.11/SameHear-1.0.0-beta.11-x64.msi) · [便携版 ZIP](https://github.com/qingyingxy/SameHear/releases/download/v1.0.0-beta.11/SameHear-1.0.0-beta.11-x64-portable.zip) · [发布说明与校验值](https://github.com/qingyingxy/SameHear/releases/tag/v1.0.0-beta.11) · [上一版](Beta10-更新与验证.md)
+
+GitHub 上的安装包和便携包从原标签源码重新构建，编译时替换了本机路径。公开包的名称和校验值见 [SHA-256 清单](Beta11-SHA256SUMS.txt)。Git 标签注释保留了初次本机构建的记录。
 
 ## 1. 接入变化时暂停
 

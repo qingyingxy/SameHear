@@ -2,7 +2,7 @@
 
 2026 年 12 月 16 日 · Windows 11 x64
 
-[直接运行](../artifacts/SameHear-v1.0.0-beta.3-win-x64/SameHear.exe) · [安装版](../artifacts/SameHear-v1.0.0-beta.3-win-x64.msi) · [便携包](../artifacts/SameHear-v1.0.0-beta.3-win-x64.zip) · [带合成报数和配乐的测试包](../artifacts/SameHear-v1.0.0-beta.3-CallCheck-win-x64.zip)
+历史版本记录 · [下载当前版](https://github.com/qingyingxy/SameHear/releases) · [首次配置](首次通话分享.png)
 
 <img src="player-ready.png" width="302" alt="音乐分享待机界面"> <img src="player-active.png" width="302" alt="示例音乐和麦克风信号同时出现时的界面">
 
@@ -13,7 +13,7 @@
 彻底退出旧版，托盘右键菜单可选「全部停止并退出」。安装版可直接升级，便携版请完整解压到新文件夹。新版本继续使用以前保存的音量与音效偏好。启动不会自动开始分享或开麦。
 
 - 首页有 **开始分享** 时，选中播放器即可开始。要聊天再开启 **我的麦克风**。**停止分享** 保留人声，手动开麦后记得在挂断时点 **全部停止**。
-- 首页显示 **配置通话分享** 时，核对输入设备，点 **切到通话分享**。已有 VB-CABLE 时直接复用。通常在通话软件中选择 **CABLE Output** 作为麦克风，扬声器仍选自己的耳机。朋友照常接听。[首次配置图解](../artifacts/SameHear-首次通话分享.png) · [离线帮助](../artifacts/SameHear-首次通话分享.html)
+- 首页显示 **配置通话分享** 时，核对输入设备，点 **切到通话分享**。已有 VB-CABLE 时直接复用。通常在通话软件中选择 **CABLE Output** 作为麦克风，扬声器仍选自己的耳机。朋友照常接听。[首次配置图解](首次通话分享.png)
 - 只想看看效果，点 **设置 → 测试 → 模拟通话 → 模拟接通 → 开始分享**。全程使用合成信号，保持无声。点击 **结束演练** 可恢复日常音量。
 
 ## 界面和交互

@@ -2,9 +2,9 @@
 
 2026 年 12 月 17 日 · Windows 11 x64 · 1.0.0-beta.7
 
-[直接打开](../artifacts/SameHear-v1.0.0-beta.7-win-x64/SameHear.exe) · [便携 ZIP](../artifacts/SameHear-v1.0.0-beta.7-win-x64.zip) · [安装包](../artifacts/SameHear-v1.0.0-beta.7-win-x64.msi) · [三步图解](../artifacts/SameHear-首次通话分享.png) · [离线帮助](../artifacts/SameHear-首次通话分享.html)
+历史版本记录 · [下载当前版](https://github.com/qingyingxy/SameHear/releases) · [首次配置](首次通话分享.png) · [上一版](Beta6-更新与验证.md)
 
-![双人电台的来源菜单与分享状态](../artifacts/SameHear-Beta7-界面预览.png)
+<img src="beta7-home-menu.png" width="300" alt="来源菜单"> <img src="beta7-active.png" width="300" alt="分享状态">
 
 截图来自实际前端，应用列表、麦克风和微信状态均由测试模拟。Windows 能读取应用图标时会优先显示原图标。
 

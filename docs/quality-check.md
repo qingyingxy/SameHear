@@ -6,7 +6,7 @@
 
 ## v0.4.1 播放器和时钟校正
 
-[桌面版](../artifacts/SameHear-v0.4.1-win-x64/SameHear.exe) · [通话测试包](../artifacts/SameHear-v0.4.1-CallCheck-win-x64.zip) · [可复现的混音测试](../crates/samehear-audio/src/mixer/fidelity.rs)
+[下载当前版本](https://github.com/qingyingxy/SameHear/releases) · [可复现的混音测试](../crates/samehear-audio/src/mixer/fidelity.rs)
 
 **实际使用**　直接分享播放器即可。单应用和多选应用中的每个来源从等待 40 毫秒调整到 60 毫秒。每次以 10 毫秒为单位送帧时，第一块送出后还留有 50 毫秒。麦克风、整路设备和多选汇总各自的启动缓冲不变。停止分享会丢弃待播音乐和插值历史。
 
@@ -58,7 +58,7 @@ python -B tests/desktop_smoke.py --cable-test --continuity --exe artifacts/SameH
 
 ## v0.4.0 实测
 
-最后一次 [v0.4.0 桌面版](../artifacts/SameHear-v0.4.0-win-x64/SameHear.exe)短测和长测都通过，之前几次回读曾出现约 9–11 毫秒的近静音。
+最后一次 v0.4.0 桌面版短测和长测都通过，之前几次回读曾出现约 9–11 毫秒的近静音。
 
 **复测方法。** 挂断并结束所有使用虚拟线的程序，打开「设置 → 输出到 → 通话分享 → 通话音频检测」，点「发送测试音」。短测结束后可选「发送 30 秒测试音」。设备连接需要额外时间，连接后可以看倒计时，点「停止检测」或按 ESC 可取消。长测不会自动启动。诊断音量和自动平衡独立，结果只代表本机这一段时间。
 

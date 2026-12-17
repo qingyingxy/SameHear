@@ -2,11 +2,11 @@
 
 2026 年 12 月 17 日 · Windows 11 x64 · 1.0.0-beta.9
 
-[直接打开](../artifacts/SameHear-v1.0.0-beta.9-win-x64/SameHear.exe) · [便携 ZIP](../artifacts/SameHear-v1.0.0-beta.9-win-x64.zip) · [安装包](../artifacts/SameHear-v1.0.0-beta.9-win-x64.msi) · [上一版](Beta8-更新与验证.md)
+历史版本记录 · [下载当前版](https://github.com/qingyingxy/SameHear/releases) · [首次配置](首次通话分享.png) · [上一版](Beta8-更新与验证.md)
 
-![分享音乐、加入人声、出现高峰、回到安静的过程，全部使用模拟数据](../artifacts/SameHear-Beta9-五格音柱.gif)
+![两路声音，使用模拟数据](beta9-duet.png)
 
-动图录自应用界面，播放器、微信接入状态、音频信号均为模拟数据。可分别查看[只分享音乐](beta9-music.png)、[两路混合](beta9-duet.png)、[峰值偏高](beta9-peak.png)和[小窗口](beta9-compact.png)。
+截图录自应用界面，播放器、微信接入状态、音频信号均为模拟数据。可分别查看[只分享音乐](beta9-music.png)、[两路混合](beta9-duet.png)、[峰值偏高](beta9-peak.png)和[小窗口](beta9-compact.png)。
 
 ## 怎么看音量
 

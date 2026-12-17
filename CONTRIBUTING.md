@@ -61,6 +61,21 @@ npm.cmd run check:release
 
 保留已发布标签。重新构建的 ZIP 或 MSI 可能因时间戳而具有不同的哈希。分发文件单独保存在 `artifacts/`，Git 中保存源代码、两个依赖锁文件、合成样音、截图及生成脚本。新检出里历史发布包链接需要对应的本地文件。
 
+### 公开发布前检查
+
+本地 Git 标签和 GitHub Release 是两个独立步骤。上传前先核对 `git remote -v`，只推送确认过的分支和标签。Release 使用标准安装包、便携 ZIP 和对应的 SHA-256 文件。合成音测试包、调试文件及 Git 备份留在本地。
+
+Rust 错误信息有时会嵌入编译机的用户名或源码目录。在独立的源码目录中打包时，可以先在当前 PowerShell 进程里设置路径映射，再运行上面的打包命令。
+
+```powershell
+$env:CARGO_ENCODED_RUSTFLAGS = @(
+  "--remap-path-prefix=$($env:USERPROFILE)=C:\build"
+  "--remap-path-prefix=$((Get-Location).Path)=X:\samehear"
+) -join [char]31
+```
+
+发布到 GitHub 的 Beta 11 重新映射了编译路径，仍使用原标签的源码。与本地初次构建的文件分开存放，公开包请按 [Beta 11 的 SHA-256 清单](docs/Beta11-SHA256SUMS.txt) 核验。后续版本建议先生成公开包，再用最终的校验值创建版本标签。
+
 ## 找回旧版和离线备份
 
 - 查记录用 `git log --oneline --decorate -12` 和 `git tag -n7`。首个版本点是 `v1.0.0-beta.11`。

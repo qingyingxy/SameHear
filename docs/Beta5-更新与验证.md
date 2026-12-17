@@ -2,15 +2,15 @@
 
 2026 年 12 月 17 日 · Windows 11 x64 · 1.0.0-beta.5
 
-[直接打开便携版](../artifacts/SameHear-v1.0.0-beta.5-win-x64/SameHear.exe) · [便携 ZIP](../artifacts/SameHear-v1.0.0-beta.5-win-x64.zip) · [当前用户 MSI](../artifacts/SameHear-v1.0.0-beta.5-win-x64.msi) · [附音频的通话测试包](../artifacts/SameHear-v1.0.0-beta.5-CallCheck-win-x64.zip)
+历史版本记录 · [下载当前版](https://github.com/qingyingxy/SameHear/releases) · [首次配置](首次通话分享.png) · [上一版](Beta4-更新与验证.md)
 
 **最简单的用法是保持默认设置，照常点「开始分享」。** 主界面没有增加操作。已有 VB-CABLE 的电脑可继续使用原配对，朋友照常接听。升级前请从托盘完全退出旧版。安装包和程序尚未签名，不附带驱动。ZIP 请完整解压并保留 WebView2Loader.dll。
 
 ## 先用同一段声音比较
 
-[打开离线试听页](../artifacts/SameHear-Beta5-离线试听.html)，调低音量后点播放。可以在播放中来回切换，所有方案使用同一时间点。页面独立于应用，打开后不联网、不开麦，不会改动 SameHear 设置。
+在项目根目录运行 `python scripts/listen.py` 生成离线试听页，打开 HTML，调低音量后点播放。可以在播放中来回切换，所有方案使用同一时间点。页面独立于应用，打开后不联网、不开麦，不会改动 SameHear 设置。
 
-- 想听说话时音乐会不会突然变小，选「人声与伴奏」，在 Beta 4 和 Beta 5 之间切换。点「听恢复」可以直接听报数结束前后。[20 秒 WAV](../artifacts/SameHear-Beta4-Beta5-20s.wav)前 10 秒是旧版，后 10 秒是新版。两版关闭避让时的原始混音逐字节相同。
+- 想听说话时音乐会不会突然变小，选「人声与伴奏」，在 Beta 4 和 Beta 5 之间切换。点「听恢复」可以直接听报数结束前后。运行 [portable.py](../scripts/portable.py) 生成的 20 秒对照样音，前 10 秒是旧版，后 10 秒是新版。两版关闭避让时的原始混音逐字节相同。
 - 想听轻声增强，选「音乐处理」，点「安静段落」，切换「防抵消」与「轻声增强」。最后 3 秒故意把右声道反相并降至 85%，便于听出合成单声道的损失。请保持音量不变。[24 秒 WAV](SameHear-Beta5-modes-24s.wav)每 8 秒依次为原声、防抵消和轻声增强。
 - 还可以比较[开关自动避让](SameHear-Beta5-ducking-20s.wav)或[开关防抵消](SameHear-Beta5-call-music-16s.wav)。所有样本均来自合成素材，不含用户录音。
 
@@ -29,7 +29,7 @@
 
 自动识别复用 Windows 已有的虚拟麦克风录音会话信息，托盘里也能更新。只按单个已识别的接收程序套用偏好。手动模式遇到多路、未知、过期或前一次会话的数据会回到通用防抵消。按需开麦保留原来的暂停保护。识别不会开麦、切换设备或发起分享。关闭「通话音乐优化」会暂停这些方案，保留偏好。绿点表示识别到的客户端，不能证明已接通。
 
-[桌面预览](../artifacts/SameHear-Beta5-界面预览.png) · [模拟使用中](beta5-sharing.png) · [紧凑窗口](beta5-compact.png) · [全部设置](使用说明.txt)
+[桌面预览](beta5-ready.png) · [模拟使用中](beta5-sharing.png) · [紧凑窗口](beta5-compact.png) · [全部设置](使用说明.txt)
 
 ## 音频验证
 
@@ -62,4 +62,4 @@
 - 实际 MSI 管理解包后内容与便携目录一致。独立随机标识的测试副本验证中文安装、跨版本升级、阻止降级和卸载。MSI 排序版本为 0.99.5。两个 ZIP 和 MSI 的 SHA-256 均已核对，测试包内的 7 个 WAV 已逐项校验。
 - 本轮未使用真实麦克风、拨号、向虚拟线写入音频、安装驱动或更改默认设备。
 
-[复现命令](../README.md#验证) · [标准包校验值](../artifacts/SameHear-v1.0.0-beta.5-win-x64.zip.sha256) · [安装包校验值](../artifacts/SameHear-v1.0.0-beta.5-win-x64.msi.sha256) · [测试包校验值](../artifacts/SameHear-v1.0.0-beta.5-CallCheck-win-x64.zip.sha256)
+[复现命令](../README.md#验证)

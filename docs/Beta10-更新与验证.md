@@ -2,11 +2,11 @@
 
 2026 年 12 月 17 日 · Windows 11 x64 · 1.0.0-beta.10
 
-[直接打开](../artifacts/SameHear-v1.0.0-beta.10-win-x64/SameHear.exe) · [便携 ZIP](../artifacts/SameHear-v1.0.0-beta.10-win-x64.zip) · [安装包](../artifacts/SameHear-v1.0.0-beta.10-win-x64.msi) · [上一版](Beta9-更新与验证.md)
+历史版本记录 · [下载当前版](https://github.com/qingyingxy/SameHear/releases) · [首次配置](首次通话分享.png) · [上一版](Beta9-更新与验证.md)
 
-![唱片外环、拖动唱片与黑猫视线](../artifacts/SameHear-Beta10-唱片外环.gif)
+![两路声音，使用模拟数据](beta10-duet.png)
 
-动图取自新版界面，音频、设备、应用和微信接入状态均为模拟数据。可以分别查看[两路混合](beta10-duet.png)、[拖动唱片](beta10-glance.png)、[高峰提示](beta10-peak.png)和[小窗口](beta10-compact.png)。
+截图取自新版界面，音频、设备、应用和微信接入状态均为模拟数据。可以分别查看[两路混合](beta10-duet.png)、[拖动唱片](beta10-glance.png)、[高峰提示](beta10-peak.png)和[小窗口](beta10-compact.png)。
 
 ## 试试这两个细节
 

@@ -1,6 +1,6 @@
 # SameHear v0.4.0 按需开麦与模拟通话
 
-2026 年 12 月 15 日在 Windows 11 x64 上验证。可以直接运行 [SameHear.exe](../artifacts/SameHear-v0.4.0-win-x64/SameHear.exe)，也可以完整解压 [ZIP](../artifacts/SameHear-v0.4.0-win-x64.zip)。[使用说明](使用说明.txt)随便携包分发。
+2026 年 12 月 15 日在 Windows 11 x64 上验证。[下载当前版本](https://github.com/qingyingxy/SameHear/releases) · [使用说明](使用说明.txt)
 
 ## 最短体验
 

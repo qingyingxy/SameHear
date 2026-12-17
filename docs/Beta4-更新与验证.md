@@ -2,7 +2,7 @@
 
 Windows 11 x64 · 2026 年 12 月 16 日
 
-[直接运行](../artifacts/SameHear-v1.0.0-beta.4-win-x64/SameHear.exe) · [完整便携包](../artifacts/SameHear-v1.0.0-beta.4-win-x64.zip) · [当前用户安装包](../artifacts/SameHear-v1.0.0-beta.4-win-x64.msi) · [带合成素材的通话测试包](../artifacts/SameHear-v1.0.0-beta.4-CallCheck-win-x64.zip)
+历史版本记录 · [下载当前版](https://github.com/qingyingxy/SameHear/releases) · [首次配置](首次通话分享.png) · [上一版](Beta3-更新与验证.md)
 
 退出旧版本再打开新版。程序和安装包暂未签名，依赖系统 WebView2。便携包请完整解压并保留 `WebView2Loader.dll`。MSI 的数字排序版本为 0.99.4。所有包均不带驱动。通话分享继续复用已配对的 VB-CABLE，接听方无需安装软件或打开链接。
 

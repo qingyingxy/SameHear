@@ -2,11 +2,11 @@
 
 2026 年 12 月 17 日 · Windows 11 x64 · 1.0.0-beta.8
 
-[直接打开](../artifacts/SameHear-v1.0.0-beta.8-win-x64/SameHear.exe) · [便携 ZIP](../artifacts/SameHear-v1.0.0-beta.8-win-x64.zip) · [安装包](../artifacts/SameHear-v1.0.0-beta.8-win-x64.msi) · [三步图解](../artifacts/SameHear-首次通话分享.png) · [离线帮助](../artifacts/SameHear-首次通话分享.html)
+历史版本记录 · [下载当前版](https://github.com/qingyingxy/SameHear/releases) · [首次配置](首次通话分享.png) · [上一版](Beta7-更新与验证.md)
 
 ## 分享前后
 
-![同一尺寸的 Edge 分享前后对照](../artifacts/SameHear-Beta8-分享对比.png)
+<img src="beta8-edge.png" width="300" alt="分享前"> <img src="beta8-edge-on.png" width="300" alt="分享后">
 
 在 432 × 568 窗口中选择 Microsoft Edge，通话输入暂时无人使用。旧版开始分享后，插画的绘图区宽度从约 362 缩到 301 个逻辑像素，向下移动 30 个逻辑像素。新版在同一窗口下保持 368 个逻辑像素宽，纵向位置不变。「全部停止」固定在底部右侧。设备名过长时保留按钮，名称末尾用省略号显示。
 
@@ -14,11 +14,11 @@
 
 ## 设置
 
-![分享和设备设置](../artifacts/SameHear-Beta8-界面预览.png)
+<img src="beta8-duo-active.png" width="300" alt="正在分享"> <img src="beta8-devices.png" width="300" alt="设备设置">
 
 顶部小猫的视线跟随当前分类。每个页面左下角分别提供「重新检测」「恢复默认设置」和「复制诊断摘要」。右下角一直是「完成」。[偏好](beta8-preferences.png) · [测试](beta8-tools.png) · [小窗口](beta8-small-devices.png) · [来源菜单](beta8-duo-home-menu.png)
 
-[约 9 秒的动效预览](../artifacts/SameHear-Beta8-动效预览.gif)与截图取自实际前端。应用、输入设备、信号和微信接入状态均由本机测试模拟。接入仅表示 Windows 检测到程序正在使用该虚拟麦克风。
+截图取自实际前端。应用、输入设备、信号和微信接入状态均由本机测试模拟。接入仅表示 Windows 检测到程序正在使用该虚拟麦克风。
 
 ## 验证范围
 

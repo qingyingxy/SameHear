@@ -1,6 +1,6 @@
 # 用手机听一次 SameHear 的通话效果
 
-[完整通话测试包](../artifacts/SameHear-v0.4.0-CallCheck-win-x64.zip) · [60 秒测试音频](SameHear-call-60s.wav) · [打开 SameHear v0.4.0](../artifacts/SameHear-v0.4.0-win-x64/SameHear.exe) · [回到项目说明](../README.md)
+[60 秒测试音频](SameHear-call-60s.wav) · [下载当前版本](https://github.com/qingyingxy/SameHear/releases) · [回到项目说明](../README.md)
 
 测试包包含 v0.4.0 桌面程序、[简明步骤](通话测试.txt)和三份合成样音。完整解压后先看「00-通话测试.txt」。包内没有驱动。
 
