@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SameHear · 听听变化</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#162242;font:15px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;--accent:#4b58d9;--muted:#566486;--tint:#f1f4ff}
+body{margin:0;background:radial-gradient(ellipse at top left,#e3f2ff,transparent 64%),radial-gradient(ellipse at bottom right,#e8e1ff,transparent 65%),#f5f7ff;min-height:100vh;display:grid;place-items:center}
+main{width:min(594px,94%);padding:25px 0}
+header,.actions,button,.row,.times,.timeline{display:flex;align-items:center}
+header{margin:0 5px 19px;gap:10px;font-size:20px;font-weight:700;letter-spacing:-.45px}
+header span{margin-left:auto;font-weight:500;color:var(--muted);font-size:13px;letter-spacing:0}
+section{padding:28px 36px;background:#fffffffa;box-shadow:0 16px 60px #27378412,0 1px 3px #3348820c;border-radius:28px}
+button{background:transparent;font:inherit;justify-content:center;cursor:pointer;border:0;padding:0;color:var(--muted);border-radius:12px;gap:7px;min-height:42px}
+button:hover{color:var(--accent);background:#f5f7ff}
+button:focus-visible,.timeline:focus-within{outline:3px solid #7794ff;outline-offset:2px}
+button:active{transform:scale(.99)}
+button[aria-pressed=true]{color:var(--accent);font-weight:600}
+.row{gap:8px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+#scenes{background:var(--tint);padding:5px;border-radius:16px}
+#scenes button[aria-pressed=true]{background:white;box-shadow:0 2px 5px #3f57b922}
+h1{font-size:24px;letter-spacing:-.5px;margin:26px 0 5px;line-height:1.4}
+p{color:var(--muted);margin:0;font-size:14px}
+.timeline{position:relative;margin:23px 0 0;height:100px}
+.timeline svg{width:100%;height:100%;overflow:visible}
+#position{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;opacity:0}
+.times{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;justify-content:space-between;margin:4px 0 13px}
+#pass{font-size:13px;color:#545cca;font-weight:600}
+#takes button{border:1px solid #dde4f4;border-radius:14px;min-height:48px}
+#takes button[aria-pressed=true]{background:#f2f4ff;border-color:#8c9dff}
+#detail{font-size:13px;margin:11px 0 18px;min-height:42px}
+.actions{justify-content:center;gap:26px}
+.actions svg{width:18px;height:18px}
+.actions button{font-size:14px}
+.actions #play{background:linear-gradient(120deg,#426ff5,#7951ef);border-radius:24px;color:white;min-height:48px;min-width:128px;font-weight:600;box-shadow:0 6px 16px #584ded32;font-size:16px}
+#loop[aria-pressed=true]{background:var(--tint)}
+#loop,#reset{width:76px}
+#cues{border-top:1px solid #edf0f8;padding-top:12px;margin-top:24px}
+#cues button{color:#445890;font-size:13px;gap:6px}
+#cues b{font-weight:500;font-size:12px;color:#667497}
+footer{font-size:13px;line-height:1.9;color:#526184;text-align:center;margin:18px 16px 0}
+[hidden]{display:none}
+@media(max-width:515px){section{padding:22px 18px 16px;border-radius:22px}main{padding:16px 0}h1{font-size:21px}button{font-size:14px}#takes{gap:5px}.actions{gap:8px}.actions #play{min-width:101px}#cues button{flex-direction:column;gap:0}#cues{gap:0}.timeline{height:78px}#detail{min-height:62px;margin-bottom:10px}#reset,#loop{width:71px}.row{gap:2px}}
+</style></head>
+<body>
+<main>
+<header><img alt="" width="32" height="32" src="data:image/svg+xml;base64,__ICON__">SameHear<span>Beta 5　·　离线试听</span></header>
+<section>
+<div class="row" role="group" aria-label="试听内容" id="scenes"><button>人声与伴奏</button><button>音乐处理</button></div>
+<h1></h1>
+<p id="intro"></p>
+<div class="timeline">
+<svg viewBox="0 0 500 100" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="tone"><stop stop-color="#65b4ff"/><stop offset=".5" stop-color="#7582fc"/><stop offset="1" stop-color="#b27cff"/></linearGradient>
+    <clipPath id="played"><rect id="progress" width="0" height="100"/></clipPath>
+    <path id="bars" fill="none" stroke-linecap="round" stroke-width="3.1"/>
+  </defs>
+  <use href="#bars" stroke="url(#tone)" opacity=".57"/><use href="#bars" stroke="#4d55d7" clip-path="url(#played)"/>
+  <path d="M0,1v98" id="needle" stroke="#535ee3" stroke-width="1.6"/>
+</svg>
+<input id="position" type="range" aria-label="试听进度" min="0" max="10" step="0.05" value="0"></div>
+<div class="times"><span id="time"></span><span id="pass"></span><span id="total"></span></div>
+<div class="row" id="takes" role="group" aria-label="切换处理，保留播放进度"><button></button><button></button><button></button></div>
+<p id="detail" role="status"></p>
+<div class="actions">
+<button id="reset"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>重听</button>
+<button id="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="symbol"/></svg><span>播放</span></button>
+<button id="loop" aria-pressed="false"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4M21 6H7a4 4 0 0 0-4 4m4 12-4-4 4-4M3 18h14a4 4 0 0 0 4-4"/></svg>循环</button>
+</div>
+<div class="row" id="cues" role="group" aria-label="跳到片段"></div>
+</section>
+<footer>先调低音量。播放时可切换方案，进度保持不变。<br>只播放内置合成样本，不开麦，不联网，不含通话软件的降噪。</footer>
+</main>
+<script>
+'use strict'
+const $ = s => document.querySelector(s)
+const payload = __SAMPLES__
+const scenes = [
+  { title:'说话时，伴奏怎么变？', intro:'听报数时的音乐，再听说完后伴奏怎样恢复。', duration:10, selected:2,
+    names:['不降低','Beta 4','Beta 5'],
+    hints:['人声和音乐都保持原来的设置，方便对照。','检测到说话后，伴奏固定降低约 6 dB。','根据人声和音乐的相对音量降低伴奏。短暂停顿时保持，停下后平滑恢复。'],
+    cues:[[0,'从头听'],[3,'边说边听'],[7,'听恢复']] },
+  { title:'同一段音乐，三种处理', intro:'前 2 秒正常播放，接着音量变轻，最后 3 秒刻意让左右声道抵消。', duration:8, selected:1,
+    names:['原声','防抵消','轻声增强'],
+    hints:['把左右声道直接合成单声道。最后一段会明显变轻，请保持音量不变。','仅在合成单声道会明显丢失声音时介入。最后一段使用了人为构造的极端情况。','保留防抵消，轻柔地托起安静片段，最多约 2.5 dB。重点比较第 2 到 5 秒。'],
+    cues:[[0,'正常音量'],[2,'安静段落'],[5,'声道抵消']] }
+]
+let scene, context, active, timer, epoch=0, position=0, loop=false
+const pressed=(button,on)=>button.setAttribute('aria-pressed',String(on))
+function decode(encoded) {
+  const bytes=atob(encoded)
+  const data=new Float32Array(bytes.length/2)
+  for(let i=0; i<data.length; i++){
+    const raw=bytes.charCodeAt(i*2) | bytes.charCodeAt(i*2+1)<<8
+    data[i]=(raw>=32768 ? raw-65536 : raw)/32768
+  }
+  return data
+}
+function peaks(samples) {
+  let values=[]
+  for(let i=0;i<100;i++){
+    let peak=0
+    for(let j=i*samples.length/100;j<(i+1)*samples.length/100;j++) peak=Math.max(peak,Math.abs(samples[j]))
+    values.push(Math.sqrt(peak))
+  }
+  return values
+}
+function timestamp(s){return '0:'+String(Math.floor(s)).padStart(2,'0')}
+function draw() {
+  const p = position / scene.duration * 500
+  $('#progress').setAttribute('width',p)
+  $('#needle').setAttribute('transform','translate('+p+' 0)')
+  $('#position').value=position
+  $('#time').textContent=timestamp(position)
+  $('#position').setAttribute('aria-valuetext',position.toFixed(1)+' 秒')
+  $('#pass').textContent=scene.cues.filter(c=>position>=c[0]).at(-1)[1]
+}
+function caption(){
+  $('#play span').textContent=active?'暂停':'播放'
+  $('#symbol').setAttribute('d',active?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 3v18l15-9z')
+}
+function selectTake(i){
+  scene.selected=i
+  ;[...$('#takes').children].forEach((b,j)=>{b.textContent=scene.names[j];pressed(b,i===j)})
+  $('#detail').textContent=scene.hints[i]
+  $('#bars').setAttribute('d',scene.waves[i])
+  if(!active) return
+  // All takes share a clock. A short linear fade avoids a discontinuity,
+  // and complementary gains preserve correlated audio at the midpoint.
+  const t=context.currentTime
+  active.nodes.forEach(({weight},j)=>{
+    weight.gain.cancelAndHoldAtTime(t)
+    weight.gain.linearRampToValueAtTime(Number(i===j),t+0.025)
+  })
+}
+function tick(){
+  if(!active) return
+  const elapsed=active.from + Math.max(0,context.currentTime-active.start)
+  position=loop? elapsed%scene.duration : Math.min(elapsed,scene.duration)
+  draw()
+}
+function stop(){
+  epoch++
+  if(!active) return
+  tick()
+  clearInterval(timer)
+  const t=context.currentTime
+  active.master.gain.cancelAndHoldAtTime(t)
+  active.master.gain.linearRampToValueAtTime(0,t+.006)
+  active.nodes.forEach(({node})=>{node.onended=null;node.stop(t+.008)})
+  active=null
+  caption()
+}
+async function start(at){
+  stop()
+  const ticket=epoch
+  try {
+    context ||= new AudioContext()
+    await context.resume()
+    if(ticket!==epoch) return
+    if(at>=scene.duration) at=0
+    scene.buffers ||= scene.tracks.map(data=>{
+      const buffer=context.createBuffer(1,data.length,48000)
+      buffer.copyToChannel(data,0)
+      return buffer
+    })
+    const master=context.createGain()
+    master.connect(context.destination)
+    const nodes=scene.buffers.map((buffer,j)=>{
+      const node=context.createBufferSource()
+      const weight=context.createGain()
+      node.buffer=buffer
+      node.loop=loop
+      weight.gain.value=Number(j===scene.selected)
+      node.connect(weight).connect(master)
+      return {node,weight}
+    })
+    const when=context.currentTime+.012
+    master.gain.setValueAtTime(0,when)
+    master.gain.linearRampToValueAtTime(.75,when+.006)
+    nodes[0].node.onended=()=>{
+      if(ticket!==epoch) return
+      clearInterval(timer)
+      active=null
+      position=scene.duration
+      caption()
+      draw()
+    }
+    nodes.forEach(({node})=>node.start(when,at))
+    active={nodes, master, from:at, start:when}
+    caption()
+    tick()
+    timer=setInterval(tick,40)
+  } catch(e) {
+    stop()
+    $('#detail').textContent='无法播放，请在新版 Edge 或 Chrome 打开这个文件，检查播放设备。'
+    console.warn(e)
+  }
+}
+function seek(at){
+  if(active && at<scene.duration){start(at); return}
+  stop()
+  position=at
+  draw()
+}
+function choose(i){
+  if(scene===scenes[i]) return
+  stop()
+  scene=scenes[i]
+  position=0
+  scene.tracks ||= payload[i].map(decode)
+  const shapes=scene.tracks.map(peaks)
+  const scale=46/Math.max(...shapes.flat())
+  scene.waves=shapes.map(a=>a.map((v,x)=>{
+    const h=Math.max(.5,v*scale)
+    return 'M'+(x*5+2.5)+' '+(50-h).toFixed(2)+'v'+(2*h).toFixed(2)
+  }).join(''))
+  ;[...$('#scenes').children].forEach((b,j)=>pressed(b,i===j))
+  $('h1').textContent=scene.title
+  $('#intro').textContent=scene.intro
+  $('#position').max=scene.duration
+  $('#total').textContent=timestamp(scene.duration)
+  $('#cues').replaceChildren(...scene.cues.map(([at,title])=>{
+    const button=document.createElement('button')
+    const time=document.createElement('b')
+    time.textContent=timestamp(at)
+    button.append(time,title)
+    button.onclick=()=>start(at)
+    return button
+  }))
+  selectTake(scene.selected)
+  draw()
+  caption()
+}
+document.querySelectorAll('#scenes button').forEach((b,i)=>b.onclick=()=>choose(i))
+document.querySelectorAll('#takes button').forEach((b,i)=>b.onclick=()=>selectTake(i))
+$('#play').onclick=()=>active ? stop() : start(position)
+$('#reset').onclick=()=>start(0)
+$('#loop').onclick=()=>{
+  tick()
+  pressed($('#loop'),loop=!loop)
+  if(active) start(position)
+}
+$('#position').oninput=e=>seek(Number(e.target.value))
+document.addEventListener('visibilitychange',()=>{if(document.hidden) stop()})
+window.addEventListener('pagehide',()=>{stop();context?.close();context=null;scenes.forEach(s=>s.buffers=null)})
+choose(0)
+</script>
+</body></html>

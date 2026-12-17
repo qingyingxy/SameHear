@@ -1,0 +1,37 @@
+# Rust, Tauri, Vite and local release packages
+/target/
+/src-tauri/target/
+/node_modules/
+/dist/
+/artifacts/
+/src-tauri/gen/
+*.tsbuildinfo
+*.bundle
+
+# Tests, diagnostics and editor state
+/tests/.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.log
+*.dmp
+.vscode/
+.idea/
+.vs/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local configuration, signing material and personal recordings
+*.local
+.env
+.env.*
+!.env.example
+.npmrc
+*.pfx
+*.p12
+*.key
+*.pem
+*.wav
+!/docs/SameHear-*.wav

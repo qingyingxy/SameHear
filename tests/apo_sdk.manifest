@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+  <assemblyIdentity type="win32" name="SameHear.SdkSmoke" version="1.0.0.0" processorArchitecture="amd64"/>
+  <file name="samehear_apo.dll">
+    <comClass clsid="{45EE22A2-3E79-490F-B093-977150EBC670}" threadingModel="Both"/>
+  </file>
+  <file name="samehear_offline.dll">
+    <comClass clsid="{49F5D053-8226-474D-B9FB-C3B8735E5965}" threadingModel="Both"/>
+  </file>
+</assembly>

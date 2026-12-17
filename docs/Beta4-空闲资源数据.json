@@ -1,0 +1,55 @@
+{
+  "logical_cpu": 12,
+  "samples": [
+    {
+      "version": "1.0.0-beta.3",
+      "stages": [
+        {
+          "mode": "idle",
+          "seconds": 35.95,
+          "cpu_pct": 0.065,
+          "uss_mib": 88.3,
+          "handles_range": [
+            3217,
+            3335
+          ]
+        },
+        {
+          "mode": "tray_idle",
+          "seconds": 35.94,
+          "cpu_pct": 0.127,
+          "uss_mib": 92.8,
+          "handles_range": [
+            3437,
+            3671
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.0.0-beta.4",
+      "stages": [
+        {
+          "mode": "idle",
+          "seconds": 35.91,
+          "cpu_pct": 0.076,
+          "uss_mib": 89.3,
+          "handles_range": [
+            3222,
+            3343
+          ]
+        },
+        {
+          "mode": "tray_idle",
+          "seconds": 35.83,
+          "cpu_pct": 0.069,
+          "uss_mib": 79.2,
+          "handles_range": [
+            3413,
+            3441
+          ]
+        }
+      ]
+    }
+  ]
+}

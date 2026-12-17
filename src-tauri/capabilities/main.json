@@ -1,0 +1,6 @@
+{
+  "identifier": "main",
+  "description": "SameHear local window",
+  "windows": ["main"],
+  "permissions": ["core:window:allow-close", "core:window:allow-destroy", "core:window:allow-start-dragging", "core:window:allow-minimize", "core:event:allow-listen", "core:event:allow-unlisten"]
+}

@@ -1,0 +1,36 @@
+[package]
+name = "samehear-apo"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+# The normal DLL cannot open a music bus, even when handed a lab provider.
+# A distinct CLSID and output filename are used for the private harness.
+offline-host = ["dep:samehear-apo-lab", "dep:samehear-audio"]
+
+[[bin]]
+name = "samehear-apo-check"
+path = "src/host/main.rs"
+required-features = ["offline-host"]
+
+[target.'cfg(windows)'.dependencies]
+samehear-apo-lab = { path = "../samehear-apo-lab", optional = true }
+samehear-audio = { workspace = true, optional = true }
+windows-core = "0.62.2"
+windows = { version = "0.62.2", features = [
+  "Win32_Foundation",
+  "Win32_Media_Audio_Apo",
+  "Win32_Media_KernelStreaming",
+  "Win32_Media_Multimedia",
+  "Win32_Security",
+  "Win32_System_Com",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Memory",
+  "Win32_System_SystemInformation",
+  "Win32_System_Threading",
+  "Win32_UI_Shell_PropertiesSystem",
+] }

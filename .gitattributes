@@ -1,0 +1,10 @@
+# Keep repository text portable across Windows Git installations.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Preserve exact bytes for icons, UI previews and synthetic audio fixtures.
+*.ico binary
+*.png binary
+*.wav binary

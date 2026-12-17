@@ -1,0 +1,145 @@
+{
+  "logical_cpu": 12,
+  "samples": [
+    {
+      "version": "1.0.0-beta.4",
+      "stages": [
+        {
+          "mode": "idle",
+          "seconds": 12.28,
+          "cpu_pct": 0.36,
+          "uss_mib": 93.7,
+          "handles_range": [
+            3113,
+            3230
+          ]
+        },
+        {
+          "mode": "mix",
+          "seconds": 12.28,
+          "cpu_pct": 1.219,
+          "uss_mib": 117.1,
+          "handles_range": [
+            3334,
+            3405
+          ]
+        },
+        {
+          "mode": "tray",
+          "seconds": 12.3,
+          "cpu_pct": 0.275,
+          "uss_mib": 99.2,
+          "handles_range": [
+            3445,
+            3775
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.0.0-beta.5",
+      "stages": [
+        {
+          "mode": "idle",
+          "seconds": 12.3,
+          "cpu_pct": 0.572,
+          "uss_mib": 100.8,
+          "handles_range": [
+            3240,
+            3362
+          ]
+        },
+        {
+          "mode": "mix",
+          "seconds": 12.31,
+          "cpu_pct": 2.908,
+          "uss_mib": 121.7,
+          "handles_range": [
+            3393,
+            3480
+          ]
+        },
+        {
+          "mode": "tray",
+          "seconds": 12.28,
+          "cpu_pct": 0.456,
+          "uss_mib": 103.8,
+          "handles_range": [
+            3506,
+            3833
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.0.0-beta.5",
+      "stages": [
+        {
+          "mode": "idle",
+          "seconds": 12.31,
+          "cpu_pct": 0.899,
+          "uss_mib": 105.3,
+          "handles_range": [
+            3236,
+            3701
+          ]
+        },
+        {
+          "mode": "mix",
+          "seconds": 12.3,
+          "cpu_pct": 1.228,
+          "uss_mib": 126.5,
+          "handles_range": [
+            3736,
+            3810
+          ]
+        },
+        {
+          "mode": "tray",
+          "seconds": 12.27,
+          "cpu_pct": 0.138,
+          "uss_mib": 103.4,
+          "handles_range": [
+            3816,
+            3831
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.0.0-beta.4",
+      "stages": [
+        {
+          "mode": "idle",
+          "seconds": 12.34,
+          "cpu_pct": 0.696,
+          "uss_mib": 104.9,
+          "handles_range": [
+            3246,
+            3713
+          ]
+        },
+        {
+          "mode": "mix",
+          "seconds": 12.34,
+          "cpu_pct": 1.445,
+          "uss_mib": 126.6,
+          "handles_range": [
+            3744,
+            3818
+          ]
+        },
+        {
+          "mode": "tray",
+          "seconds": 12.3,
+          "cpu_pct": 0.116,
+          "uss_mib": 104.9,
+          "handles_range": [
+            3818,
+            3833
+          ]
+        }
+      ]
+    }
+  ]
+}

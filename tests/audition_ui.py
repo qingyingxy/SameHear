@@ -1,0 +1,175 @@
+"""Read-only preflight and local preview UI with mock IPC. No Windows audio calls."""
+from playwright.sync_api import sync_playwright, expect
+from route_ui import FAKE, SHOTS, assets
+from player_ui import EXAMPLE
+
+MOCK = """
+const original = window.__TAURI_INTERNALS__.invoke
+let ticket=0
+window.finishClip = () => {
+  Object.assign(state, {app:null, mic:null, device:null})
+  Object.assign(state.audition, {phase:'ready',elapsedMs:5000,musicHeard:true,voiceHeard:true})
+}
+window.__TAURI_INTERNALS__.invoke=async (command,payload) => {
+  if (command==='app_icon' && payload.id==='other') return new Uint8Array(4096).fill(180).buffer
+  const a = payload?.action
+  if(command!=='control' || !['audition','playAudition','discardAudition'].includes(a.type))
+    return original(command,payload)
+  actions.push(a)
+  if(a.type==='audition'){
+    if(state.checking || state.app || state.mic || state.cable || a.cable || !a.output || !!a.mic!==a.confirmMic)
+      throw Error('invalid audition')
+    state={...off,checking:true,app:app,mic:a.mic,levels:{app:.17,mix:.17,mic:a.mic ? .01 : 0,limited:false},
+      audition:{ticket:++ticket,phase:'recording',withMic:a.confirmMic,elapsedMs:2400}}
+  } else if(a.ticket!==state.audition?.ticket) throw Error('stale operation')
+  else if(a.type==='playAudition'){
+    if(state.mic||state.app||state.audition.phase!=='ready') throw Error('inputs still active')
+    Object.assign(state.audition,{phase:'playing',elapsedMs:1700})
+  } else state={...off}
+  return structuredClone(state)
+}
+"""
+
+
+def main():
+    SHOTS.mkdir(exist_ok=True)
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(channel='msedge',headless=True)
+        page=browser.new_page(viewport={'width':448,'height':662},permissions=[])
+        page.set_default_timeout(4800)
+        errors=[]
+        page.on('pageerror',lambda err:errors.append(str(err)))
+        page.route('**/*',assets)
+        page.add_init_script(FAKE+EXAMPLE+MOCK)
+        page.goto('https://samehear.test/')
+        btn=lambda n:page.get_by_role('button',name=n,exact=True)
+        dlg=page.locator("dialog")
+        hint=page.locator(".monitor .route-hint")
+        mic=page.get_by_role('switch',name='本次加入麦克风')
+        source=page.locator("#listen-source")
+        output=page.locator("#listen-output")
+        def shot(name):
+            page.mouse.move(2,2)
+            page.screenshot(path=SHOTS/f"b4-{name}.png",animations="disabled")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            assert dlg.evaluate("d=>d.scrollWidth<=d.clientWidth+1")
+
+        expect(btn('配置通话分享')).to_be_enabled()
+        assert not page.evaluate("checks.length")
+        btn('配置通话分享').click()
+        btn('切到通话分享').click()
+        expect(hint).to_contain_text('微信')
+        shot("preflight")
+        assert page.evaluate("checks[0].cable==='pair' && checks[0].recordingId==='recording'")
+        for kind, label in [('multiple','多个录音会话'),('unknown','未识别'),('unavailable','无法确认'),('disconnected','重新检查'),('idle','暂无接入')]:
+            page.evaluate("kind=>window.beforeInfo={kind}",kind)
+            btn('设备与通话设置').click()
+            btn('完成').click()
+            expect(hint).to_contain_text(label)
+            if kind in ('multiple','idle'): shot(kind)
+        assert not page.evaluate("actions.some(a=>['mic','share','standby'].includes(a.type))")
+        page.evaluate("window.lateCheck=true")
+        btn('设备与通话设置').click()
+        btn('完成').click()
+        page.wait_for_function("!!window.finishCheck")
+        page.evaluate("setPresented(false)")
+        expect(page.locator('.shell')).to_have_attribute('data-presented','false')
+        n=page.evaluate("checks.length")
+        page.evaluate("finishCheck({kind:'recognized',client:'Discord'});window.lateCheck=false")
+        page.wait_for_timeout(2140)
+        assert page.evaluate("checks.length")==n
+        expect(page.locator(".monitor")).not_to_contain_text("Discord")
+        page.evaluate("setPresented(true)")
+        expect(hint).to_contain_text("暂无接入")
+
+        music=page.locator("#music")
+        music.dispatch_event("wheel",{"deltaY":-100})
+        expect(music).to_have_value("41")
+        music.dispatch_event("wheel",{"deltaY":100,"shiftKey":True})
+        expect(music).to_have_value("36")
+        page.locator('output[for=music]').dblclick()
+        expect(music).to_have_value("40")
+        picker = page.locator("#application")
+        picker.click()
+        expect(page.locator("#app-options [data-id=other] canvas")).to_be_visible()
+        expect(page.locator("#app-options [data-id=music] canvas")).to_be_hidden()
+        page.locator("#app-options [data-id=other]").click()
+        expect(picker).to_have_attribute("data-selected", "other")
+        picker.click()
+        page.locator("#app-options [data-id=music]").click()
+        btn('设备与通话设置').click()
+        btn('测试').click()
+        shot("tools")
+        btn('本机混音试听').click()
+        expect(source).to_have_value("music")
+        expect(output).to_have_value("phones")
+        expect(mic).to_have_attribute("aria-checked","false")
+        shot('listen')
+        btn("采集 5 秒").click()
+        expect(dlg).to_contain_text('正在采集')
+        assert page.evaluate("!actions.at(-1).mic && !actions.at(-1).confirmMic && !stateSnapshot().cable")
+        shot('capturing')
+        page.evaluate("finishClip()")
+        expect(btn('播放试听')).to_be_visible()
+        shot('ready')
+        btn("播放试听").click()
+        expect(dlg).to_contain_text("正在本机播放")
+        shot('playing')
+        page.evaluate("trayStop()")
+        expect(dlg).to_contain_text("片段已清除")
+        mic.click()
+        page.locator('#listen-voice').fill('71')
+        shot('voice')
+        page.set_viewport_size({'width':358,'height':505})
+        shot('compact')
+        assert dlg.evaluate("d=>d.scrollHeight<=d.clientHeight+1")
+        btn('开麦采集 5 秒').click()
+        assert page.evaluate("actions.at(-1).mic==='mic' && actions.at(-1).confirmMic")
+        page.evaluate("setPresented(false)")
+        page.wait_for_function("actions.at(-1).type==='discardAudition'")
+        page.evaluate("setPresented(true)")
+        expect(mic).to_have_attribute("aria-checked","false")
+        source.select_option('playback')
+        expect(btn('采集 5 秒')).to_be_disabled()
+        dlg.locator('input[type=checkbox]').check()
+        output.select_option('speaker')
+        expect(btn('采集 5 秒')).to_be_disabled()
+        dlg.locator('input[type=checkbox]').check()
+        btn('采集 5 秒').click()
+        assert page.evaluate("actions.at(-1).source.type==='device' && actions.at(-1).source.confirmed")
+        btn('停止试听').click()
+        expect(dlg.locator("input[type=checkbox]")).not_to_be_checked()
+        source.select_option('group')
+        expect(btn('采集 5 秒')).to_be_disabled()
+        mic.click()
+        dlg.locator('input[type=checkbox]').first.check()
+        expect(mic).to_have_attribute("aria-checked","false")
+        btn("采集 5 秒").click()
+        assert page.evaluate("actions.at(-1).source.type==='mix' && !actions.at(-1).mic")
+        page.keyboard.press('Escape')
+        expect(btn("本机混音试听")).to_be_visible()
+        expect(btn("本机混音试听")).to_be_enabled()
+        assert page.evaluate("!stateSnapshot().audition && !stateSnapshot().checking")
+        btn('本机混音试听').click()
+        mic.click()
+        page.evaluate("devices.playback.splice(0,1)")
+        dlg.get_by_role('button',name='刷新',exact=True).click()
+        expect(mic).to_have_attribute("aria-checked","false")
+        expect(output).to_have_value("")
+        expect(btn('采集 5 秒')).to_be_disabled()
+        output.select_option("speaker")
+        btn("采集 5 秒").click()
+        page.evaluate("trayStop();patchState({error:'试听来源已断开，请重新选择'})")
+        expect(dlg).to_contain_text('试听来源已断开')
+        expect(btn('播放试听')).to_have_count(0)
+        btn('返回').click()
+        btn('完成').click()
+        expect(page.locator('#application')).to_have_attribute("data-selected","music")
+        assert not page.evaluate("actions.some(a=>['mic','share','standby','shareGroup','shareDevice','diagnose'].includes(a.type))")
+        assert not errors,errors
+        browser.close()
+        print("PASS preflight lifetime, icon fallback, scroll and reset, explicit local playback, per-use permission, cancellation, source guard and output loss")
+
+
+if __name__=='__main__':
+    main()
