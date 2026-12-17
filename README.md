@@ -108,6 +108,8 @@
 
 ## 从源码运行
 
+[本地开发、版本发布和恢复流程](CONTRIBUTING.md) · 日常验证用 `npm.cmd run check`，界面改动用 `npm.cmd run check:all`。Git 保存源码、文档、锁文件和合成试听素材。`artifacts/` 下的安装包和历史发布文件只在本地保留，新检出时可按下文生成当前版本。
+
 本机已验证 Rust 1.98.1 的 Windows GNU x64 工具链、Node.js 24.13、npm 11 与 WebView2。首次安装依赖需要联网。在项目根目录使用 PowerShell。
 
 ```powershell
@@ -131,6 +133,8 @@ python scripts/installer.py
 
 ### 验证
 
+Windows x64 环境使用 Python 3.11。运行 `npm.cmd run check:ui` 可单独构建和检查模拟界面。已有两个 ZIP 和 MSI 时，用 `npm.cmd run check:release` 核对版本及发布文件，不会重打包或安装。分步排查时可按需运行下面的命令。
+
 ```powershell
 npm.cmd test
 python -B tests/test_apo_baseline.py
@@ -142,7 +146,7 @@ cargo clippy --locked --workspace --all-targets --features custom-protocol -- -D
 .\target\release\samehear-check.exe --simulate
 ```
 
-界面和编解码检查需要 Python Playwright 和本机 Edge，快捷键检查还使用 psutil。七套界面脚本使用模拟设备。桌面测试在临时配置中运行，验证实际窗口、托盘和改键，迁移测试还会启动旧版程序。以下命令不打开真实麦克风。截图在 `target/screens`。安装包检查默认只读取 MSI，额外传入 `--local-install` 才会用独立随机标识在当前用户下安装、升级和卸载测试副本。
+界面和编解码检查需要 Python Playwright 和本机 Edge，快捷键检查还使用 psutil。11 套界面脚本使用模拟设备。桌面测试在临时配置中运行，验证实际窗口、托盘和改键，迁移测试还会启动旧版程序。以下命令不打开真实麦克风。截图在 `target/screens`。安装包检查默认只读取 MSI，额外传入 `--local-install` 才会用独立随机标识在当前用户下安装、升级和卸载测试副本。
 
 ```powershell
 python tests/station_ui.py
@@ -164,7 +168,7 @@ python scripts/listen.py
 python tests/listen_ui.py
 ```
 
-`scripts/listen.py` 将新旧版合成素材整合成一个离线试听页。`tests/listen_ui.py` 使用无声输出测试同步切换、进度和循环。额外的长测用内存里的合成信号执行四小时音频的加速模拟。资源对比需要本机同时保留 Beta 9 和 Beta 10 便携目录，测试时退出旧实例。脚本为每轮程序创建临时配置，不使用调试端口。
+`scripts/listen.py` 将新旧版合成素材整合成一个离线试听页。`tests/listen_ui.py` 使用无声输出测试同步切换、进度和循环。额外的长测用内存里的合成信号执行四小时音频的加速模拟。资源对比需要本机同时保留上一版和当前版的便携目录，测试时退出旧实例。脚本为每轮程序创建临时配置，不使用调试端口。
 
 ```powershell
 cargo run --locked --release -p samehear-audio --example mix_cost

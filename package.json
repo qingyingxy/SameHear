@@ -9,7 +9,11 @@
     "tauri": "tauri",
     "desktop": "tauri dev",
     "bundle": "tauri build --no-bundle",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "check": "python -B -X utf8 scripts/check.py",
+    "check:ui": "python -B -X utf8 scripts/check.py ui",
+    "check:all": "python -B -X utf8 scripts/check.py all",
+    "check:release": "python -B -X utf8 scripts/check.py release"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.0.0",
