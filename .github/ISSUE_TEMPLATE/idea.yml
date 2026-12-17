@@ -1,0 +1,13 @@
+name: 功能建议
+description: 分享一个使用场景或改进想法
+body:
+  - type: markdown
+    attributes:
+      value: 这里的内容会公开，请隐去姓名、账号和通话内容。
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 在什么情况下，你想做什么
+      description: 哪一步不方便？希望操作之后发生什么？
+    validations:
+      required: true

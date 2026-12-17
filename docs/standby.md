@@ -1,6 +1,6 @@
 # SameHear v0.4.0 按需开麦与模拟通话
 
-2026 年 12 月 15 日在 Windows 11 x64 上验证。[下载当前版本](https://github.com/qingyingxy/SameHear/releases) · [使用说明](使用说明.txt)
+2026 年 12 月 15 日在 Windows 11 x64 上验证。[下载当前版本](https://github.com/qingyingxy/SameHear/releases) · [使用说明](使用说明.txt) · [常见问题](FAQ.md)
 
 ## 最短体验
 
@@ -64,7 +64,7 @@
 
 ### 复现无声检查
 
-开发环境见[项目说明](../README.md)。下列命令在项目根目录运行，未启用实际回环。元数据测试需要普通 Windows 桌面上已有音频会话，受限沙箱可能拒绝访问。
+开发环境见[开发指南](开发指南.md#从源码运行)。下列命令在项目根目录运行，未启用实际回环。元数据测试需要普通 Windows 桌面上已有音频会话，受限沙箱可能拒绝访问。
 
 ```powershell
 npm.cmd run build

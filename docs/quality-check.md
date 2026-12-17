@@ -232,7 +232,7 @@ python -B tests/desktop_smoke.py --cable-test --exe artifacts/SameHear-v0.3.2-wi
 
 ## 复现无声测试
 
-先按[项目说明](../README.md)构建应用和诊断工具。在项目目录运行以下命令。最后两个脚本需要 Python Playwright 和本机 Edge。命令行工具位于构建目录，便携包只带桌面程序和运行所需文件。
+先按[开发指南](开发指南.md#构建和打包)构建应用和诊断工具。在项目目录运行以下命令。最后两个脚本需要 Python Playwright 和本机 Edge。命令行工具位于构建目录，便携包只带桌面程序和运行所需文件。
 
 ```powershell
 cargo test --locked --offline --workspace --features custom-protocol

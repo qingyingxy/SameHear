@@ -1,0 +1,35 @@
+name: 使用中遇到问题
+description: 安装、设备识别、分享或通话音质异常
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先看看[常见问题](https://github.com/qingyingxy/SameHear/blob/main/docs/FAQ.md)。这里的内容会公开，请勿上传通话录音、账号、聊天记录、设备标识或未经检查的日志。
+  - type: input
+    id: version
+    attributes:
+      label: SameHear 版本和系统
+      placeholder: 例如 Beta 11 便携版，Windows 11 24H2
+    validations:
+      required: true
+  - type: dropdown
+    id: location
+    attributes:
+      label: 从哪里发现了问题
+      multiple: true
+      options:
+        - 安装或启动
+        - VB-CABLE 或设备选择
+        - SameHear 界面或本机试听
+        - 通话对方听到的声音
+        - 其他或无法判断
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 发生了什么
+      description: 请说明操作步骤、实际现象和预期结果。涉及通话时，请注明通话软件以及分享的是单个应用、多个应用还是系统声音。
+      placeholder: 在微信通话里选了播放器。只分享音乐时本机试听正常，对方听到的歌声断断续续。
+    validations:
+      required: true
